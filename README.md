@@ -38,4 +38,12 @@ The portfolio includes a page title and description, social sharing metadata, ca
 3. Replace the abstract sample art on the home page with actual pieces. Add a descriptive title, medium, year, and useful alt text for each work.
 4. Share the site from artist profiles and relevant galleries or publications. Search engines use these links and the page content to understand and discover the site.
 
+## Backlog
+
+- [ ] Fine-tune typography across desktop and mobile, including font sizes, spacing, and line breaks.
+- [ ] Review and update page copy as the studio portfolio develops.
+- [ ] Replace the placeholder studies on the Work page with finished artwork and individual project details.
+- [ ] Add the live site to Google Search Console and Bing Webmaster Tools, then submit the sitemap.
+- [ ] Revisit Shopify integration when the art shop is ready to launch.
+
 The contact link uses `studioodange@gmail.com`.

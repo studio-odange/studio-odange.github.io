@@ -7,6 +7,7 @@ const pieces = [
   { number: '01', name: 'Studies in warmth', type: 'Color study', shape: 'sun' },
   { number: '02', name: 'Soft geometry', type: 'Mixed media', shape: 'arch' },
   { number: '03', name: 'A quiet bloom', type: 'On paper', shape: 'flower' },
+  { number: '04', name: '2026.11 Good Day', type: 'Canvas · 11.2026', image: `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day.jpg`, alt: 'Orange canvas with yellow lettering reading “today is still a good day for a good day,” with a pale sun and hand-drawn rays.' },
 ];
 ---
 <Base title={title} description={description} path="/work/">
@@ -17,6 +18,6 @@ const pieces = [
       <div class="featured-copy"><p class="page-kicker">Moving image · 2026</p><h2>2026.12 Odange</h2><p>Seven Live Photos remapped into a continuous duotone sequence, moving between Studio Odange orange and peach.</p><div class="featured-meta"><span>7 clips</span><span>Duotone</span><span>Open project ↗</span></div></div>
     </a>
     <p class="page-kicker">Studies &amp; sketches</p>
-    <div class="work-grid">{pieces.map((piece) => <article class="piece"><div class={`piece-art ${piece.shape}`} role="img" aria-label={`${piece.name}, abstract ${piece.type.toLowerCase()} in warm colors`}></div><div class="piece-meta"><strong>{piece.name}</strong><span>{piece.number} / {piece.type}</span></div></article>)}</div>
+    <div class="work-grid">{pieces.map((piece) => <article class="piece">{piece.image ? <div class="piece-art piece-photo"><img src={piece.image} alt={piece.alt} loading="lazy" /></div> : <div class={`piece-art ${piece.shape}`} role="img" aria-label={`${piece.name}, abstract ${piece.type.toLowerCase()} in warm colors`}></div>}<div class="piece-meta"><strong>{piece.name}</strong><span>{piece.number} / {piece.type}</span></div></article>)}</div>
   </main>
 </Base>

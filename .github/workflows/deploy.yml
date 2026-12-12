@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Check responsive layout constraints
+        run: npm test
       - name: Build site
         env:
           GITHUB_PAGES: 'true'
