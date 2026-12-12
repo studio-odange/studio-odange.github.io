@@ -13,7 +13,7 @@ Studio Odange is an art portfolio first, with room to grow into an online shop.
 - Use the Studio Odange palette: orange `#FF7B28` and peach `#FFC497`.
 - Host the static site on GitHub Pages for the portfolio phase.
 
-The Live Photo `.mov` clips are in `public/videos/`. The home page applies the duotone brightness mapping as an SVG video filter during playback, so the source clips remain unchanged. It plays the clips in order and then repeats.
+The recolored Live Photo clips are stored in `public/videos/` as H.264 MP4 files for broad browser playback. Their duotone mapping is baked into each frame: darker areas use orange `#FF7B28`, and brighter areas shift toward peach `#FFC497`. The home page plays the seven clips in order and repeats.
 
 ### Later phase: online shop
 
@@ -33,7 +33,7 @@ The portfolio includes a page title and description, social sharing metadata, ca
 
 ### After publishing
 
-1. The portfolio address is `https://studio-odange.github.io/studio-odange/`.
+1. The portfolio address is `https://studio-odange.github.io/`.
 2. Add the live domain to Google Search Console and Bing Webmaster Tools, verify ownership, and submit `/sitemap.xml`.
 3. Replace the abstract sample art on the home page with actual pieces. Add a descriptive title, medium, year, and useful alt text for each work.
 4. Share the site from artist profiles and relevant galleries or publications. Search engines use these links and the page content to understand and discover the site.

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://studio-odange.github.io/studio-odange/</loc>
+    <loc>https://studio-odange.github.io/</loc>
   </url>
-  <url><loc>https://studio-odange.github.io/studio-odange/work/</loc></url>
-  <url><loc>https://studio-odange.github.io/studio-odange/work/2026-12-odange/</loc></url>
-  <url><loc>https://studio-odange.github.io/studio-odange/about/</loc></url>
-  <url><loc>https://studio-odange.github.io/studio-odange/contact/</loc></url>
+  <url><loc>https://studio-odange.github.io/work/</loc></url>
+  <url><loc>https://studio-odange.github.io/work/2026-12-odange/</loc></url>
+  <url><loc>https://studio-odange.github.io/about/</loc></url>
+  <url><loc>https://studio-odange.github.io/contact/</loc></url>
 </urlset>
