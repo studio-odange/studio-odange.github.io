@@ -42,7 +42,7 @@ The portfolio includes a page title and description, social sharing metadata, ca
 
 - [ ] Fine-tune typography across desktop and mobile, including font sizes, spacing, and line breaks.
 - [ ] Review and update page copy as the studio portfolio develops.
-- [ ] Replace the placeholder studies on the Work page with finished artwork and individual project details.
+- [ ] Add more finished artwork and individual project details to the Work page.
 - [ ] Add the live site to Google Search Console and Bing Webmaster Tools, then submit the sitemap.
 - [ ] Revisit Shopify integration when the art shop is ready to launch.
 
