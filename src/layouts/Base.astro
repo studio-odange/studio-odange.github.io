@@ -17,14 +17,14 @@ const asset = (value) => route(value);
         } catch { return false; }
       })();
       window.dataLayer = window.dataLayer || [];
-      function gtag(){window.dataLayer.push(arguments);}
-      gtag('consent', 'default', {
+      window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+      window.gtag('consent', 'default', {
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
         analytics_storage: analyticsOptOut ? 'denied' : 'granted'
       });
-      gtag('js', new Date());
+      window.gtag('js', new Date());
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffc497" />
