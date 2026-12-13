@@ -4,6 +4,14 @@ const title = 'Work — Studio Odange';
 const description = 'Selected art, color studies, and creative experiments from Studio Odange by A.W. Jacob.';
 const base = import.meta.env.BASE_URL;
 const goodDayImage = `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day.jpg`;
+const geniusImages = [
+  'genius-01-peach-on-white.png',
+  'genius-02-green-on-white.png',
+  'genius-03-soft-peach-on-white.png',
+  'genius-04-white-on-peach.png',
+  'genius-05-orange-on-orange.png',
+  'genius-06-orange-on-peach.png',
+].map((name) => `${base.replace(/\/$/, '')}/art/genius/${name}`);
 ---
 <Base title={title} description={description} path="/work/">
   <main class="page wrap">
@@ -13,6 +21,20 @@ const goodDayImage = `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day.j
       <div class="featured-copy"><p class="page-kicker">Moving image · 2026</p><h2>2026.12 Odange</h2><p>Seven Live Photos remapped into a continuous duotone sequence, moving between Studio Odange orange and peach.</p><div class="featured-meta"><span>7 clips</span><span>Duotone</span><span>Open project ↗</span></div></div>
     </a>
     <p class="page-kicker">Artwork</p>
-    <div class="work-grid"><a class="piece piece-link" href={`${base.replace(/\/$/, '')}/work/2026-11-good-day/`} aria-label="View artwork 2026.11 Good Day"><div class="piece-art piece-photo"><img src={goodDayImage} alt="Orange canvas with yellow lettering reading ‘today is still a good day for a good day,’ with a pale sun and hand-drawn rays." loading="lazy" /></div><div class="piece-meta"><strong>2026.11 Good Day</strong><span>Canvas · 11.2026</span></div></a></div>
+    <div class="work-grid">
+      <a class="piece piece-link" href={`${base.replace(/\/$/, '')}/work/2026-12-genius/`} aria-label="View artwork 2026.12 Genius">
+        <div class="piece-art genius-card-art" aria-label="Six color variations of a flower and Napoleon quote poster">
+          {geniusImages.map((image, index) => <img src={image} alt={`Genius poster color variation ${index + 1}`} loading="lazy" />)}
+        </div>
+        <div class="piece-meta"><strong>2026.12 Genius</strong><span>Poster · 12.2026</span></div>
+      </a>
+      <a class="piece piece-link" href={`${base.replace(/\/$/, '')}/work/2026-11-good-day/`} aria-label="View artwork 2026.11 Good Day"><div class="piece-art piece-photo"><img src={goodDayImage} alt="Orange canvas with yellow lettering reading ‘today is still a good day for a good day,’ with a pale sun and hand-drawn rays." loading="lazy" /></div><div class="piece-meta"><strong>2026.11 Good Day</strong><span>Canvas · 11.2026</span></div></a>
+    </div>
   </main>
 </Base>
+
+<style>
+  .genius-card-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;aspect-ratio:1.5;background:var(--peach)}
+  .genius-card-art img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
+  .piece-art.genius-card-art{aspect-ratio:1.5}
+</style>
