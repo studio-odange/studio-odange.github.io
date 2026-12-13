@@ -9,7 +9,7 @@ const asset = (value) => route(value);
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
+    <script is:inline>
       const analyticsOptOut = window.navigator.globalPrivacyControl === true || (() => {
         try {
           const choice = window.localStorage.getItem('studio-odange-analytics-consent');
@@ -109,7 +109,7 @@ const asset = (value) => route(value);
         else if (choice === 'accepted') choice = 'on';
         let disabled = gpcEnabled || choice === 'off';
         updateConsent(!disabled);
-        if (choice === null && !gpcEnabled) banner.hidden = false;
+        banner.hidden = true;
         const showSettings = () => {
           disabled = gpcEnabled || choice === 'off';
           if (gpcEnabled) {
