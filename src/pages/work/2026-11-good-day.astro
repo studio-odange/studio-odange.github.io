@@ -1,19 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 const title = '2026.11 Good Day — Studio Odange';
-const description = 'A hand-lettered canvas by A.W. Jacob, November 2026.';
+const description = '2026.11 Good Day, a digital poster by A.W. Jacob, with a printed canvas edition.';
 const base = import.meta.env.BASE_URL;
-const artwork = `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day.jpg`;
+const artwork = `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day-artwork.png`;
+const canvasPhoto = `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day.jpg`;
 ---
 <Base title={title} description={description} path="/work/2026-11-good-day/">
   <main class="page wrap">
     <p class="page-kicker">Canvas · November 2026</p>
     <h1 class="page-title">2026.11<br /><em>Good Day</em></h1>
-    <figure class="good-day-artwork"><img src={artwork} alt="Orange canvas with yellow lettering reading ‘today is still a good day for a good day,’ over a pale sun with hand-drawn rays." /></figure>
+    <figure class="good-day-artwork"><img src={canvasPhoto} alt="The Good Day design printed on canvas and displayed on a wall." /></figure>
+    <figure class="good-day-canvas"><figcaption>Poster artwork</figcaption><img src={artwork} alt="Digital poster reading ‘today is still a good day for a good day,’ in yellow on orange with a pale sun and hand-drawn rays." /></figure>
     <section class="project-details" aria-label="Artwork details">
-      <div class="page-copy"><p>“Today is still a good day for a good day.” Yellow lettering and a pale sun bring the phrase to the center of this warm orange canvas.</p></div>
-      <dl><div><dt>Year</dt><dd>2026</dd></div><div><dt>Medium</dt><dd>Canvas</dd></div><div><dt>Artist</dt><dd>A.W. Jacob</dd></div></dl>
+      <div class="page-copy"><p>“Today is still a good day for a good day.” Yellow lettering and a pale sun bring the phrase to the center of this warm orange canvas.</p><p><strong>Artist’s message</strong><br />It’s never too late to make today a good day. I always look to tomorrow, but that’s tomorrow. I want to do the best with what I have before me now.</p></div>
+      <dl><div><dt>Year</dt><dd>2026</dd></div><div><dt>Medium</dt><dd>Printed canvas</dd></div><div><dt>Artwork</dt><dd>Digital poster</dd></div><div><dt>Artist</dt><dd>A.W. Jacob</dd></div></dl>
     </section>
+    <a class="contact-link" href={`${base.replace(/\/$/, '')}/work/#good-day-canvas`}>Shop the canvas</a>
     <a class="contact-link" href={`${base.replace(/\/$/, '')}/work/`}>← Back to Work</a>
   </main>
 </Base>
@@ -21,4 +24,5 @@ const artwork = `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day.jpg`;
 <style>
   .good-day-artwork{width:min(100%,720px);margin:0;background:#e6c9b4;line-height:0}
   .good-day-artwork img{display:block;width:100%;height:auto}
+  .good-day-canvas{width:min(100%,480px);margin:48px 0 0;line-height:0}.good-day-canvas figcaption{margin-bottom:12px;color:var(--orange);font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}.good-day-canvas img{display:block;width:100%;height:auto}
 </style>

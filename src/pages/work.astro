@@ -3,15 +3,19 @@ import Base from '../layouts/Base.astro';
 const title = 'Work — Studio Odange';
 const description = 'Selected art, color studies, and creative experiments from Studio Odange by A.W. Jacob.';
 const base = import.meta.env.BASE_URL;
-const goodDayImage = `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day.jpg`;
-const geniusImages = [
-  'genius-01-peach-on-white.png',
-  'genius-02-green-on-white.png',
-  'genius-03-soft-peach-on-white.png',
-  'genius-04-white-on-peach.png',
-  'genius-05-orange-on-orange.png',
-  'genius-06-orange-on-peach.png',
-].map((name) => `${base.replace(/\/$/, '')}/art/genius/${name}`);
+const goodDayImage = `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day-artwork.png`;
+const canvasPhoto = `${base.replace(/\/$/, '')}/art/today-is-still-a-good-day.jpg`;
+const geniusCollection = `${base.replace(/\/$/, '')}/art/genius/genius-collection.webp`;
+const geniusStudies = [
+  { file: 'genius-01-peach-on-white.png', label: 'Peach on white' },
+  { file: 'genius-02-green-on-white.png', label: 'Green on white' },
+  { file: 'genius-03-soft-peach-on-white.png', label: 'Soft peach on white' },
+  { file: 'genius-04-white-on-peach.png', label: 'White on peach' },
+  { file: 'genius-05-orange-on-orange.png', label: 'Orange on orange' },
+  { file: 'genius-06-orange-on-peach.png', label: 'Orange on peach' },
+];
+const geniusPath = `${base.replace(/\/$/, '')}/art/genius/`;
+const canvasInquiry = (item) => `mailto:studioodange@gmail.com?subject=${encodeURIComponent(`Canvas inquiry: ${item}`)}`;
 ---
 <Base title={title} description={description} path="/work/">
   <main class="page wrap">
@@ -23,18 +27,68 @@ const geniusImages = [
     <p class="page-kicker">Artwork</p>
     <div class="work-grid">
       <a class="piece piece-link" href={`${base.replace(/\/$/, '')}/work/2026-12-genius/`} aria-label="View artwork 2026.12 Genius">
-        <div class="piece-art genius-card-art" aria-label="Six color variations of a flower and Napoleon quote poster">
-          {geniusImages.map((image, index) => <img src={image} alt={`Genius poster color variation ${index + 1}`} loading="lazy" />)}
+        <div class="piece-art genius-card-art">
+          <img src={geniusCollection} alt="Six Genius poster color studies arranged in a 3 by 2 grid on an orange frame" loading="lazy" />
         </div>
-        <div class="piece-meta"><strong>2026.12 Genius</strong><span>Poster · 12.2026</span></div>
+        <div class="piece-meta"><strong>2026.12 Genius</strong><span>Canvas · 12.2026</span></div>
       </a>
-      <a class="piece piece-link" href={`${base.replace(/\/$/, '')}/work/2026-11-good-day/`} aria-label="View artwork 2026.11 Good Day"><div class="piece-art piece-photo"><img src={goodDayImage} alt="Orange canvas with yellow lettering reading ‘today is still a good day for a good day,’ with a pale sun and hand-drawn rays." loading="lazy" /></div><div class="piece-meta"><strong>2026.11 Good Day</strong><span>Canvas · 11.2026</span></div></a>
+      <a class="piece piece-link" href={`${base.replace(/\/$/, '')}/work/2026-11-good-day/`} aria-label="View artwork 2026.11 Good Day"><div class="piece-art good-day-card-art"><img src={goodDayImage} alt="Orange Good Day canvas design with yellow lettering, a pale sun, and hand-drawn rays." loading="lazy" /></div><div class="piece-meta"><strong>2026.11 Good Day</strong><span>Canvas · 11.2026</span></div></a>
     </div>
+
+    <section class="shop-section" id="shop" aria-labelledby="shop-title">
+      <p class="page-kicker">Available on canvas</p>
+      <h2 id="shop-title" class="page-title">Shop</h2>
+      <section class="shop-good-day" id="good-day-canvas" aria-labelledby="shop-good-day-title">
+        <img class="shop-good-day-art" src={goodDayImage} alt="2026.11 Good Day artwork: yellow lettering and a pale sun on orange." loading="lazy" />
+        <div class="shop-good-day-copy">
+          <p class="page-kicker">Canvas · 11.2026</p>
+          <h3 id="shop-good-day-title">2026.11 Good Day</h3>
+          <p>Available as a printed canvas.</p>
+          <img class="shop-canvas-photo" src={canvasPhoto} alt="The 2026.11 Good Day design printed on canvas and displayed on a wall." loading="lazy" />
+          <a class="contact-link" href={canvasInquiry('2026.11 Good Day')}>Ask about this canvas</a>
+        </div>
+      </section>
+
+      <section class="shop-genius" id="genius-canvas" aria-labelledby="shop-genius-title">
+        <p class="page-kicker">Canvas · 12.2026</p>
+        <h3 id="shop-genius-title">2026.12 Genius</h3>
+        <div class="shop-canvas-grid">
+          {geniusStudies.map((study) => (
+            <article class="shop-canvas-item">
+              <img src={`${geniusPath}${study.file}`} alt={`Genius canvas, ${study.label} color study.`} loading="lazy" />
+              <h4>Genius · {study.label}</h4>
+              <a class="contact-link" href={canvasInquiry(`Genius ${study.label}`)}>Ask about this canvas</a>
+            </article>
+          ))}
+          <article class="shop-canvas-item">
+            <img class="uncut-sheet" src={geniusCollection} alt="All six Genius designs together as an uncut six-card canvas sheet, with orange gutters." loading="lazy" />
+            <h4>Genius · Uncut six-card canvas sheet</h4>
+            <a class="contact-link" href={canvasInquiry('Genius uncut six-card sheet')}>Ask about this canvas</a>
+          </article>
+        </div>
+      </section>
+    </section>
   </main>
 </Base>
 
 <style>
-  .genius-card-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;aspect-ratio:1.5;background:var(--peach)}
-  .genius-card-art img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
-  .piece-art.genius-card-art{aspect-ratio:1.5}
+  .genius-card-art{aspect-ratio:1.5;background:#000}
+  .genius-card-art img{display:block;width:100%;height:100%;object-fit:cover}
+  .piece-art.genius-card-art{aspect-ratio:2412 / 1568}
+  .good-day-card-art{aspect-ratio:1;background:var(--orange)}
+  .good-day-card-art img{display:block;width:100%;height:100%;object-fit:contain}
+  .shop-section{margin-top:110px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:30px}
+  .shop-section>.page-title{margin:10px 0 38px}
+  .shop-good-day{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);gap:clamp(24px,5vw,64px);align-items:start;padding-bottom:56px;border-bottom:1px solid var(--line);scroll-margin-top:30px}
+  .shop-good-day-art{display:block;width:100%;height:auto}
+  .shop-good-day-copy h3,.shop-genius h3{margin:10px 0 14px;color:var(--orange);font:500 clamp(30px,4vw,48px)/1 'Playfair Display',serif;letter-spacing:-.06em}
+  .shop-canvas-photo{display:block;width:min(100%,380px);height:auto;margin-top:24px}
+  .shop-good-day-copy .contact-link{margin-top:18px}
+  .shop-genius{padding-top:48px;scroll-margin-top:30px}
+  .shop-canvas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}
+  .shop-canvas-item img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--peach)}
+  .shop-canvas-item img.uncut-sheet{aspect-ratio:auto;object-fit:contain;background:var(--orange)}
+  .shop-canvas-item h4{margin:12px 0 0;color:var(--ink);font:500 17px 'Playfair Display',serif}
+  .shop-canvas-item .contact-link{margin-top:12px}
+  @media(max-width:760px){.shop-good-day{grid-template-columns:1fr;gap:24px}.shop-canvas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.shop-canvas-item h4{font-size:15px}}
 </style>
